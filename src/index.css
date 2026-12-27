@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #fff9ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f7eedc;
+  --ink-primary: #3b2f2f;
+  --ink-secondary: #6e5d57;
+  --ink-muted: #938178;
+  --brand-primary: #2f855a;
+  --brand-primary-dark: #216141;
+  --brand-soft: #e3f7ea;
+  --border-warm: #efe3cc;
+  --font-display: "Fredoka", "SF Pro Rounded", "Hiragino Maru Gothic ProN", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito", "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
+  }
+}
+
+/* Tactile storybook button & organic sticker utilities (circles, pills, pebbles — fewer boxes) */
+.playful-btn {
+  box-shadow: 0 3px 0 0 #1e5c3e;
+  transition: transform 110ms ease, box-shadow 110ms ease, background-color 140ms ease;
+}
+
+.playful-btn:hover:not(:disabled) {
+  background-color: #266f4b;
+}
+
+.playful-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #1e5c3e;
+}
+
+.playful-btn:disabled {
+  box-shadow: none;
+}
+
+/* Hand-cut organic clay pebble silhouettes (visibly organic, not standard rectangles) */
+.sticker-pebble-0 {
+  border-radius: 38px 20px 34px 18px / 22px 34px 20px 30px;
+}
+
+.sticker-pebble-1 {
+  border-radius: 20px 38px 18px 34px / 32px 20px 34px 22px;
+}
+
+.sticker-pebble-2 {
+  border-radius: 32px 22px 38px 20px / 24px 30px 22px 34px;
+}
+
+/* Soft filled surfaces with tactile bottom lip — no heavy wireframe box borders */
+.pebble-idle {
+  background-color: #ffffff;
+  box-shadow: 0 3px 0 0 #ece0ca;
+  color: #3b2f2f;
+}
+
+.pebble-recent {
+  background-color: #dcf6e6;
+  box-shadow: 0 3px 0 0 #a8e2c0;
+  color: #184a31;
+}
+
+.pebble-soon {
+  background-color: #ffefc2;
+  box-shadow: 0 3px 0 0 #f0cb7a;
+  color: #7c3f0c;
+}
+
+.pebble-overdue {
+  background-color: #ffe4df;
+  box-shadow: 0 3px 0 0 #f2b7ad;
+  color: #8f2d24;
+}
+
+/* Circular coin stamp shadows for Key Nutrients */
+.coin-idle {
+  box-shadow: 0 3px 0 0 #e6d8be;
+}
+
+.coin-recent {
+  box-shadow: 0 3px 0 0 #8ad3a8;
+}
+
+.coin-soon {
+  box-shadow: 0 3px 0 0 #e8be63;
+}
+
+.coin-overdue {
+  box-shadow: 0 3px 0 0 #e7a296;
+}
+
+.tile-press {
+  transition: transform 110ms ease, box-shadow 110ms ease, background-color 140ms ease;
+}
+
+.tile-press:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 rgba(59, 47, 47, 0.14);
+}
+
+.playful-card {
+  border-width: 2px;
+  border-color: #efe3cc;
+  box-shadow: 0 3px 0 0 #ede0c8;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
