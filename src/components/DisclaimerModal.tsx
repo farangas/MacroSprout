@@ -206,10 +206,10 @@ export function DisclaimerModal({
 
                 <div className="flex items-center justify-between pt-1">
                   <div className="flex items-center gap-3 text-xs font-bold text-[#6E5D57]">
-                    <a href="/privacy.html" target="_blank" rel="noreferrer" className="underline hover:text-[#2F855A]">
+                    <a href="./privacy.html" target="_blank" rel="noreferrer" className="underline hover:text-[#2F855A]">
                       Privacy Policy
                     </a>
-                    <a href="/support.html" target="_blank" rel="noreferrer" className="underline hover:text-[#2F855A]">
+                    <a href="./support.html" target="_blank" rel="noreferrer" className="underline hover:text-[#2F855A]">
                       Support
                     </a>
                   </div>

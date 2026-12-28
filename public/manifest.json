@@ -2,16 +2,22 @@
   "name": "MacroSprout",
   "short_name": "MacroSprout",
   "description": "Private on-device meal variety and allergen exposure journal for parents and caregivers.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#FFF9EE",
   "theme_color": "#2F855A",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

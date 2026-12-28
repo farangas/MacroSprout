@@ -108,11 +108,11 @@ export function DisclaimerGate({ onAccept }: DisclaimerGateProps) {
         </button>
 
         <div className="mt-4 flex items-center justify-center gap-4 text-xs font-semibold text-[#938178]">
-          <a href="/privacy.html" target="_blank" rel="noreferrer" className="hover:text-[#3B2F2F] underline">
+          <a href="./privacy.html" target="_blank" rel="noreferrer" className="hover:text-[#3B2F2F] underline">
             Privacy Policy
           </a>
           <span>·</span>
-          <a href="/support.html" target="_blank" rel="noreferrer" className="hover:text-[#3B2F2F] underline">
+          <a href="./support.html" target="_blank" rel="noreferrer" className="hover:text-[#3B2F2F] underline">
             Support
           </a>
         </div>

@@ -30,12 +30,15 @@ npm run build      # Production bundle into dist/
 
 MacroSprout is pre-configured with [Capacitor](https://capacitorjs.com/) (`capacitor.config.ts`, `appId: com.farangas.macrosprout`).
 
-### 1. Generate Native Projects (run once on your build machine)
+### 1. Generate Native Projects & Populate Icons/Splashes (run once on your build machine)
+
+Pre-generated App Store / Play Store source PNGs are already included in `assets/` (`icon-only.png`, `icon-foreground.png`, `icon-background.png`, `splash.png`, `splash-dark.png`) and `public/` (`icon-512.png`, `apple-touch-icon.png`).
 
 ```bash
 npm run build
 npm run cap:add:ios       # Requires macOS + Xcode
 npm run cap:add:android   # Requires Android Studio + JDK 17+
+npm run cap:assets        # Generates all native iOS & Android icon and splash sizes
 ```
 
 ### 2. Sync Web Assets After Code Changes
@@ -53,10 +56,22 @@ npm run cap:open:android  # Generate signed AAB for Google Play Console
 
 ---
 
+## GitHub Pages Auto-Deploy (Free Privacy & Support URLs)
+
+`.github/workflows/deploy-pages.yml` automatically typechecks, tests, builds, and deploys MacroSprout to GitHub Pages on every push to `main`:
+
+1. In GitHub, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+2. Once the workflow completes, your live URLs for App Store Connect & Google Play Console are:
+   - **App URL:** `https://farangas.github.io/MacroSprout/`
+   - **Privacy Policy URL:** `https://farangas.github.io/MacroSprout/privacy.html`
+   - **Support URL:** `https://farangas.github.io/MacroSprout/support.html`
+
+---
+
 ## App Store & Google Play Submission Checklist
 
-1. **Host Static Policies:** Deploy `public/privacy.html` and `public/support.html` (e.g., on GitHub Pages, Cloudflare Pages, or your domain) and paste their public URLs into App Store Connect and Google Play Console.
-2. **Generate Native Icons & Splash Screens:** Export `public/icon.svg` to a 1024×1024 opaque PNG (no alpha channel for iOS) and run `@capacitor/assets` to populate iOS and Android icon sets.
+1. **Enable GitHub Pages:** Switch **Settings → Pages → Source** to **GitHub Actions** so `privacy.html` and `support.html` are live over HTTPS.
+2. **Native Icons & Splash Screens:** Run `npm run cap:assets` after `cap:add:ios` / `cap:add:android` (uses the opaque `1024×1024` `assets/icon-only.png`, adaptive foreground/background PNGs, and `2732×2732` light/dark splash PNGs).
 3. **App Privacy Labels:** Because MacroSprout collects no user data and uses no accounts or tracking SDKs, declare **Data Not Collected** (and note optional client-side user-initiated API requests in the Privacy Policy).
 4. **Target Audience:** Set the target audience to **Parents / Caregivers (18+)**—do not enroll in child-operated "Kids" / "Families" categories.
 5. **Google Play Closed Testing:** New personal Google Play Console accounts require a 14-day closed test with at least 12 opted-in testers before production release.

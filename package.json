@@ -11,6 +11,7 @@
     "lint": "tsc --noEmit",
     "test": "node --experimental-strip-types --test src/services/offlineParser.test.ts src/services/storage.test.ts src/data/researchSources.test.ts",
     "cap:sync": "npm run build && npx cap sync",
+    "cap:assets": "npx @capacitor/assets generate --iconBackgroundColor '#2F855A' --splashBackgroundColor '#FFF9EE' --splashBackgroundColorDark '#2D2322'",
     "cap:add:ios": "npx cap add ios",
     "cap:add:android": "npx cap add android",
     "cap:open:ios": "npx cap open ios",

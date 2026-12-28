@@ -152,10 +152,10 @@ export function SettingsView({
               childcare organizations.
             </p>
             <div className="mt-2.5 flex items-center gap-4 text-xs font-bold text-[#78350F]">
-              <a href="/privacy.html" target="_blank" rel="noreferrer" className="underline hover:text-[#B45309]">
+              <a href="./privacy.html" target="_blank" rel="noreferrer" className="underline hover:text-[#B45309]">
                 Privacy Policy
               </a>
-              <a href="/support.html" target="_blank" rel="noreferrer" className="underline hover:text-[#B45309]">
+              <a href="./support.html" target="_blank" rel="noreferrer" className="underline hover:text-[#B45309]">
                 Support
               </a>
             </div>
